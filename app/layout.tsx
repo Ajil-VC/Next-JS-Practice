@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { ClerkProvider } from '@clerk/nextjs'
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navigation from "./components/navigation";
+
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,21 +27,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <ClerkProvider>
+      <html
+        lang="en"
+        className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      >
 
-      <body className="min-h-full flex flex-col">
-        <header className="bg-slate-900 p-4 text-center">
-          <Navigation />
-        </header>
-        {children}
-        <footer className="bg-slate-900 p-4 text-centre">
-          <h1>This is my footer</h1>
-        </footer>
-      </body>
+        <body className="min-h-full flex flex-col">
 
-    </html>
+          <header className="flex justify-end bg-slate-900 items-center p-4 gap-4 h-16">
+            <Navigation />
+
+          </header>
+          {children}
+
+          <footer className="bg-slate-900 p-4 text-center">
+            <h1>This is my footer</h1>
+          </footer>
+        </body>
+
+      </html>
+    </ClerkProvider>
   );
 }
+
